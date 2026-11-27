@@ -1,11 +1,11 @@
-const CACHE = 'after-v5';
+﻿const CACHE = 'after-v6';
 const CORE = [
-  'after.html',
-  'after.css',
-  'after.js',
-  'manifest.webmanifest',
-  'assets/icons/icon-192.png',
-  'assets/icons/icon-512.png',
+  '/after.html',
+  '/after.css',
+  '/after.js',
+  '/manifest.webmanifest',
+  '/assets/icons/icon-192.png',
+  '/assets/icons/icon-512.png',
 ];
 
 self.addEventListener('install', (event) => {
@@ -31,8 +31,8 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET' || url.pathname.startsWith('/api/')) return;
 
   const isShell =
-    url.pathname === 'after.html' ||
-    url.pathname === 'manifest.webmanifest' ||
+    url.pathname === '/after.html' ||
+    url.pathname === '/manifest.webmanifest' ||
     url.pathname.endsWith('.css') ||
     url.pathname.endsWith('.js');
 
@@ -46,7 +46,7 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(event.request).then((hit) => hit || caches.match('after.html'))),
+        .catch(() => caches.match(event.request).then((hit) => hit || caches.match('/after.html'))),
     );
     return;
   }
@@ -64,4 +64,5 @@ self.addEventListener('fetch', (event) => {
     }),
   );
 });
+
 

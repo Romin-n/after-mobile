@@ -5,20 +5,20 @@ const CAST = [
     id: 'load',
     latin: 'L',
     cn: 'Load',
-    img: 'assets/cg/load-2.jpg',
-    sprite: 'assets/portraits/load.jpg',
-    cg: 'assets/cg/load-2.jpg',
+    img: '/assets/cg/load-2.jpg',
+    sprite: '/assets/portraits/load.jpg',
+    cg: '/assets/cg/load-2.jpg',
     cgs: [
-      'assets/cg/load-1.jpg',
-      'assets/cg/load-2.jpg',
-      'assets/cg/load-3.jpg',
-      'assets/cg/load-4.jpg',
-      'assets/cg/load-5.jpg',
-      'assets/cg/load-6.jpg',
-      'assets/cg/load-7.jpg',
-      'assets/cg/load-8.jpg',
-      'assets/cg/load-9.jpg',
-      'assets/cg/load-10.jpg',
+      '/assets/cg/load-1.jpg',
+      '/assets/cg/load-2.jpg',
+      '/assets/cg/load-3.jpg',
+      '/assets/cg/load-4.jpg',
+      '/assets/cg/load-5.jpg',
+      '/assets/cg/load-6.jpg',
+      '/assets/cg/load-7.jpg',
+      '/assets/cg/load-8.jpg',
+      '/assets/cg/load-9.jpg',
+      '/assets/cg/load-10.jpg',
     ],
     cgpos: '50% 30%',
     pos: '50% 30%',
@@ -40,18 +40,18 @@ const CAST = [
     id: 'saken',
     latin: 'SAKEN',
     cn: '左见',
-    img: 'assets/cg/saken-1.jpg',
-    sprite: 'assets/portraits/saken.jpg',
-    cg: 'assets/cg/saken-1.jpg',
+    img: '/assets/cg/saken-1.jpg',
+    sprite: '/assets/portraits/saken.jpg',
+    cg: '/assets/cg/saken-1.jpg',
     cgs: [
-      'assets/cg/saken-1.jpg',
-      'assets/cg/saken-2.jpg',
-      'assets/cg/saken-3.jpg',
-      'assets/cg/saken-4.jpg',
-      'assets/cg/saken-5.jpg',
-      'assets/cg/saken-6.jpg',
-      'assets/cg/saken-7.jpg',
-      'assets/cg/saken-8.jpg',
+      '/assets/cg/saken-1.jpg',
+      '/assets/cg/saken-2.jpg',
+      '/assets/cg/saken-3.jpg',
+      '/assets/cg/saken-4.jpg',
+      '/assets/cg/saken-5.jpg',
+      '/assets/cg/saken-6.jpg',
+      '/assets/cg/saken-7.jpg',
+      '/assets/cg/saken-8.jpg',
     ],
     cgpos: '50% 30%',
     pos: '50% 30%',
@@ -72,21 +72,21 @@ const CAST = [
     id: 'rinso',
     latin: 'RINso',
     cn: '林创',
-    img: 'assets/cg/rinso-5.jpg',
-    sprite: 'assets/portraits/rinso.jpg',
-    cg: 'assets/cg/rinso-5.jpg',
+    img: '/assets/cg/rinso-5.jpg',
+    sprite: '/assets/portraits/rinso.jpg',
+    cg: '/assets/cg/rinso-5.jpg',
     cgs: [
-      'assets/cg/rinso-1.jpg',
-      'assets/cg/rinso-2.jpg',
-      'assets/cg/rinso-3.jpg',
-      'assets/cg/rinso-4.jpg',
-      'assets/cg/rinso-5.jpg',
-      'assets/cg/rinso-6.jpg',
-      'assets/cg/rinso-7.jpg',
-      'assets/cg/rinso-8.jpg',
-      'assets/cg/rinso-9.jpg',
-      'assets/cg/rinso-10.jpg',
-      'assets/cg/rinso-11.jpg',
+      '/assets/cg/rinso-1.jpg',
+      '/assets/cg/rinso-2.jpg',
+      '/assets/cg/rinso-3.jpg',
+      '/assets/cg/rinso-4.jpg',
+      '/assets/cg/rinso-5.jpg',
+      '/assets/cg/rinso-6.jpg',
+      '/assets/cg/rinso-7.jpg',
+      '/assets/cg/rinso-8.jpg',
+      '/assets/cg/rinso-9.jpg',
+      '/assets/cg/rinso-10.jpg',
+      '/assets/cg/rinso-11.jpg',
     ],
     cgpos: '50% 30%',
     pos: '50% 30%',
@@ -198,6 +198,10 @@ const els = {
   talkFull: $('#talkFull'),
   talkGroup: $('#talkGroup'),
   openGroup: $('#openGroup'),
+  openRotate: $('#openRotate'),
+  rotateHint: $('#rotateHint'),
+  rotateGo: $('#rotateGo'),
+  rotateStay: $('#rotateStay'),
   group: $('#group'),
   groupList: $('#groupList'),
   groupForm: $('#groupForm'),
@@ -379,8 +383,8 @@ els.main.addEventListener('pointerup', (e) => {
 });
 
 /* ---------------- 开场 ---------------- */
-const INTRO_16X9 = 'assets/intro/opening-16x9.mp4';
-const INTRO_9X16 = 'assets/intro/opening-9x16.mp4';
+const INTRO_16X9 = '/assets/intro/opening-16x9.mp4';
+const INTRO_9X16 = '/assets/intro/opening-9x16.mp4';
 
 function introSrc() {
   return window.matchMedia('(max-aspect-ratio: 1/1)').matches ? INTRO_9X16 : INTRO_16X9;
@@ -419,8 +423,47 @@ function endIntro() {
   els.intro.classList.add('out');
   setTimeout(() => {
     els.intro.hidden = true;
+    maybeShowRotateHint();
   }, 900);
 }
+
+const ROTATE_KEY = 'after.rotateHint';
+
+function maybeShowRotateHint() {
+  if (localStorage.getItem(ROTATE_KEY) === '1') return;
+  if (!window.matchMedia('(pointer: coarse)').matches) return;
+  if (window.innerWidth >= window.innerHeight) return;
+  els.rotateHint.hidden = false;
+}
+
+async function enterLandscape() {
+  try {
+    if (!document.fullscreenElement) {
+      await document.documentElement.requestFullscreen();
+    }
+    if (screen.orientation && screen.orientation.lock) {
+      try {
+        await screen.orientation.lock('landscape');
+      } catch {
+        /* orientation lock unsupported */
+      }
+    }
+    els.rotateHint.hidden = true;
+    localStorage.setItem(ROTATE_KEY, '1');
+    toast('已进入横屏');
+  } catch {
+    toast('这个浏览器不支持强制横屏；把手机横过来就好');
+  }
+}
+
+els.rotateGo.addEventListener('click', enterLandscape);
+els.rotateStay.addEventListener('click', () => {
+  els.rotateHint.hidden = true;
+  localStorage.setItem(ROTATE_KEY, '1');
+});
+els.openRotate.addEventListener('click', () => {
+  els.rotateHint.hidden = false;
+});
 
 function fallbackIntro() {
   els.video.hidden = true;
@@ -1321,7 +1364,7 @@ function renderGroup() {
       const img = document.createElement('img');
       img.className = 'group-av';
       img.alt = ch ? ch.cn : '';
-      img.src = ch ? `assets/portraits/${ch.id}.jpg` : 'assets/icons/icon-192.png';
+      img.src = ch ? `/assets/portraits/${ch.id}.jpg` : '/assets/icons/icon-192.png';
       row.appendChild(img);
     }
     const body = document.createElement('div');
@@ -2143,7 +2186,7 @@ function licenseLabel(id) {
 
 async function loadLicenses() {
   try {
-    const res = await fetch('assets/music/licenses.json');
+    const res = await fetch('/assets/music/licenses.json');
     licenseMap = res.ok ? await res.json() : {};
   } catch {
     licenseMap = {};
@@ -2221,7 +2264,7 @@ function ownerLabel(id) {
 
 async function loadMusicMap() {
   try {
-    const res = await fetch('assets/music/characters.json');
+    const res = await fetch('/assets/music/characters.json');
     musicMap = res.ok ? await res.json() : {};
   } catch {
     musicMap = {};
@@ -2987,7 +3030,7 @@ if (cssWord) {
 
 renderCast();
 applyCharacter(0);
-fetch('assets/voice/index.json')
+fetch('/assets/voice/index.json')
   .then((r) => (r.ok ? r.json() : {}))
   .then((x) => {
     voiceClips = x || {};

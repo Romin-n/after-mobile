@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
@@ -21,7 +21,7 @@ if ('serviceWorker' in navigator) {
 </script>
 <title>EmptyBox · After</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050606'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23e01b2f' stroke-width='2'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="after.css?v=121" />
+<link rel="stylesheet" href="after.css?v=129" />
 </head>
 <body>
 <main class="main" id="main">
@@ -161,6 +161,7 @@ if ('serviceWorker' in navigator) {
     </div>
     <button id="openPhone">手机连接 / 局域网</button>
     <button id="openGroup">群聊 · 三个人的修罗场</button>
+    <button id="openRotate">横屏体验（手机）</button>
     <button id="openVoice">语音设置</button>
     <button id="openStatus">他现在知道</button>
     <button id="openAbout">关于 / 版权</button>
@@ -267,6 +268,18 @@ if ('serviceWorker' in navigator) {
     <h3 id="historyTitle">聊天记录</h3>
     <div class="history-list" id="historyList"></div>
     <button data-close>关闭</button>
+  </div>
+</div>
+
+<div class="rotate-hint" id="rotateHint" hidden>
+  <div class="rotate-card">
+    <div class="rotate-icon">▭</div>
+    <h3>横屏体验更好</h3>
+    <p>CG 会更完整，文字也不会挤在一起。</p>
+    <div class="rotate-actions">
+      <button id="rotateGo">全屏横屏</button>
+      <button id="rotateStay">竖屏继续</button>
+    </div>
   </div>
 </div>
 
@@ -410,7 +423,9 @@ if ('serviceWorker' in navigator) {
 </div>
 
 <script>window.AFTER_STATIC = true;</script>
-<script type="module" src="after.js?v=121"></script>
+<script type="module" src="after.js?v=129"></script>
 </body>
 </html>
+
+
 
